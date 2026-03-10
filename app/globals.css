@@ -1,4 +1,5 @@
 @import "tailwindcss";
+/* @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap'); */
 
 :root {
   --background: #ffffff;
@@ -23,4 +24,128 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+
+
+/* ================== Fonts ================== */
+
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #080810;
+  color: white;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Bricolage Grotesque', sans-serif;
+}
+button{
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* ================== Animations ================== */
+@keyframes marquee {
+  0% { transform: translateX(0) }
+  100% { transform: translateX(-33.333%) }
+}
+
+@keyframes marquee-rev {
+  0% { transform: translateX(-33.333%) }
+  100% { transform: translateX(0) }
+}
+
+.animate-marquee {
+  animation: marquee 45s linear infinite;
+}
+
+.animate-marquee-rev {
+  animation: marquee-rev 42s linear infinite;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px) }
+  to { opacity: 1; transform: translateY(0) }
+}
+
+.fu1 { animation: fadeUp .7s ease forwards }
+.fu2 { animation: fadeUp .7s .12s ease forwards; opacity: 0 }
+.fu3 { animation: fadeUp .7s .24s ease forwards; opacity: 0 }
+
+@keyframes pulse-blob {
+  0%,100% { opacity: .3; transform: scale(1) }
+  50% { opacity: .6; transform: scale(1.06) }
+}
+
+.blob { animation: pulse-blob 4s ease-in-out infinite }
+.blob2 { animation: pulse-blob 5s 1s ease-in-out infinite }
+
+@keyframes mic-ring {
+  0% { box-shadow: 0 0 0 0 rgba(59,130,246,.5) }
+  70% { box-shadow: 0 0 0 14px rgba(59,130,246,0) }
+  100% { box-shadow: 0 0 0 0 rgba(59,130,246,0) }
+}
+
+.mic-ring { animation: mic-ring 2s ease-out infinite }
+
+@keyframes blink {
+  0%,60%,100% { opacity: 1 }
+  30% { opacity: 0 }
+}
+
+.dot1 { animation: blink 1.4s 0s infinite }
+.dot2 { animation: blink 1.4s .2s infinite }
+.dot3 { animation: blink 1.4s .4s infinite }
+
+/* ================== Utilities ================== */
+.gradient-text {
+  background: linear-gradient(120deg,#93c5fd 0%,#60a5fa 40%,#a78bfa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.grid-lines {
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size: 64px 64px;
+}
+
+.ch {
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+
+.ch:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 24px 48px rgba(0,0,0,.4);
+  border-color: rgba(59,130,246,.3)!important;
+}
+
+/* ================== Scrollbar ================== */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #080810;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 3px;
 }
